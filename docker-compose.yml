@@ -1,0 +1,62 @@
+services:
+  vllm:
+    image: vllm/vllm-openai:latest
+    container_name: dots-vllm
+    runtime: nvidia
+    profiles: [gpu]
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=${NVIDIA_VISIBLE_DEVICES:-0}
+      - CUDA_DEVICE_ORDER=PCI_BUS_ID
+      - HF_HOME=/models
+      - HF_TOKEN=${HF_TOKEN:-}
+    volumes:
+      - ./models:/models
+    ports:
+      - "8000:8000"
+    command: >
+      --model rednote-hilab/dots.mocr
+      --tensor-parallel-size 1
+      --gpu-memory-utilization 0.85
+      --chat-template-content-format string
+      --served-model-name model
+      --trust-remote-code
+      --max-model-len 32768
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 10
+      start_period: 120s
+
+  backend:
+    build: ./backend
+    container_name: dots-backend
+    ports:
+      - "8080:8080"
+    environment:
+      - VLLM_HOST=vllm
+      - VLLM_PORT=8000
+      - JOBS_DIR=/shared/jobs
+    volumes:
+      - ./shared/jobs:/shared/jobs
+    depends_on:
+      vllm:
+        condition: service_healthy
+        required: false
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: dots-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
