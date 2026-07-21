@@ -3,9 +3,9 @@ services:
     image: vllm/vllm-openai:latest
     container_name: dots-vllm
     runtime: nvidia
-    profiles: [gpu]
     environment:
       - NVIDIA_VISIBLE_DEVICES=${NVIDIA_VISIBLE_DEVICES:-0}
+      - CUDA_VISIBLE_DEVICES=${NVIDIA_VISIBLE_DEVICES:-0}
       - CUDA_DEVICE_ORDER=PCI_BUS_ID
       - HF_HOME=/models
       - HF_TOKEN=${HF_TOKEN:-}
@@ -21,6 +21,7 @@ services:
       --served-model-name model
       --trust-remote-code
       --max-model-len 32768
+      --enforce-eager
     deploy:
       resources:
         reservations:

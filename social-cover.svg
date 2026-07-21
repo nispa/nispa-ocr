@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 627" width="1200" height="627">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0f172a"/>
+      <stop offset="100%" style="stop-color:#1e1b4b"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#6366f1"/>
+      <stop offset="100%" style="stop-color:#818cf8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sfondo -->
+  <rect width="1200" height="627" fill="url(#bg)"/>
+
+  <!-- Griglia sottile decorativa -->
+  <g opacity="0.04" stroke="#ffffff" stroke-width="1">
+    <line x1="0" y1="104" x2="1200" y2="104"/>
+    <line x1="0" y1="208" x2="1200" y2="208"/>
+    <line x1="0" y1="312" x2="1200" y2="312"/>
+    <line x1="0" y1="416" x2="1200" y2="416"/>
+    <line x1="0" y1="520" x2="1200" y2="520"/>
+    <line x1="200" y1="0" x2="200" y2="627"/>
+    <line x1="400" y1="0" x2="400" y2="627"/>
+    <line x1="600" y1="0" x2="600" y2="627"/>
+    <line x1="800" y1="0" x2="800" y2="627"/>
+    <line x1="1000" y1="0" x2="1000" y2="627"/>
+  </g>
+
+  <!-- Cerchio decorativo sfondo sinistra -->
+  <circle cx="120" cy="313" r="280" fill="none" stroke="#6366f1" stroke-width="1" opacity="0.12"/>
+  <circle cx="120" cy="313" r="200" fill="none" stroke="#6366f1" stroke-width="1" opacity="0.08"/>
+
+  <!-- Cerchio decorativo sfondo destra -->
+  <circle cx="1100" cy="313" r="220" fill="none" stroke="#818cf8" stroke-width="1" opacity="0.1"/>
+
+  <!-- Box PDF (sinistra) -->
+  <rect x="96" y="213" width="180" height="220" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <!-- Orecchio PDF -->
+  <polygon points="236,213 276,253 236,253" fill="#0f172a"/>
+  <rect x="236" y="213" width="40" height="40" rx="4" fill="#334155"/>
+  <!-- Linee testo PDF -->
+  <rect x="116" y="275" width="120" height="8" rx="4" fill="#475569"/>
+  <rect x="116" y="295" width="100" height="8" rx="4" fill="#475569"/>
+  <rect x="116" y="315" width="110" height="8" rx="4" fill="#475569"/>
+  <rect x="116" y="335" width="85" height="8" rx="4" fill="#334155"/>
+  <rect x="116" y="355" width="105" height="8" rx="4" fill="#334155"/>
+  <!-- Label PDF -->
+  <text x="186" y="405" font-family="'Courier New', monospace" font-size="15" fill="#64748b" text-anchor="middle">.pdf</text>
+
+  <!-- Freccia centrale -->
+  <g transform="translate(370, 303)">
+    <line x1="0" y1="10" x2="80" y2="10" stroke="url(#accent)" stroke-width="2.5" stroke-linecap="round"/>
+    <polygon points="80,10 65,3 65,17" fill="#6366f1"/>
+    <!-- Icona GPU sotto freccia -->
+    <text x="40" y="35" font-family="'Helvetica Neue', sans-serif" font-size="11" fill="#6366f1" text-anchor="middle" opacity="0.8">dots.mocr</text>
+  </g>
+
+  <!-- Box Markdown (destra della freccia) -->
+  <rect x="514" y="193" width="220" height="260" rx="12" fill="#1e293b" stroke="#4338ca" stroke-width="1.5"/>
+  <!-- Header markdown box -->
+  <rect x="514" y="193" width="220" height="36" rx="12" fill="#312e81"/>
+  <rect x="514" y="217" width="220" height="12" fill="#312e81"/>
+  <text x="624" y="217" font-family="'Courier New', monospace" font-size="13" fill="#a5b4fc" text-anchor="middle">documento.md</text>
+  <!-- Contenuto markdown -->
+  <text x="534" y="256" font-family="'Courier New', monospace" font-size="13" fill="#818cf8"># Titolo</text>
+  <rect x="534" y="267" width="130" height="6" rx="3" fill="#334155"/>
+  <rect x="534" y="281" width="110" height="6" rx="3" fill="#334155"/>
+  <text x="534" y="309" font-family="'Courier New', monospace" font-size="12" fill="#6366f1">## Sezione</text>
+  <rect x="534" y="318" width="140" height="6" rx="3" fill="#334155"/>
+  <rect x="534" y="332" width="90" height="6" rx="3" fill="#334155"/>
+  <!-- Tabella markdown -->
+  <text x="534" y="358" font-family="'Courier New', monospace" font-size="10" fill="#4f46e5">| col | col |</text>
+  <text x="534" y="372" font-family="'Courier New', monospace" font-size="10" fill="#4338ca">|-----|-----|</text>
+  <text x="534" y="386" font-family="'Courier New', monospace" font-size="10" fill="#4f46e5">| val | val |</text>
+  <!-- Label -->
+  <text x="624" y="432" font-family="'Courier New', monospace" font-size="15" fill="#6366f1" text-anchor="middle">.md + assets/</text>
+
+  <!-- Testo principale -->
+  <text x="840" y="250" font-family="'Helvetica Neue', Arial, sans-serif" font-size="72" font-weight="700" fill="#f1f5f9" text-anchor="middle">nispa</text>
+  <text x="968" y="250" font-family="'Helvetica Neue', Arial, sans-serif" font-size="72" font-weight="700" fill="url(#accent)" text-anchor="middle">-ocr</text>
+
+  <!-- Sottotitolo -->
+  <text x="900" y="298" font-family="'Helvetica Neue', Arial, sans-serif" font-size="22" fill="#94a3b8" text-anchor="middle">PDF → Markdown, in locale.</text>
+  <text x="900" y="330" font-family="'Helvetica Neue', Arial, sans-serif" font-size="22" fill="#94a3b8" text-anchor="middle">Nessun dato lascia la tua macchina.</text>
+
+  <!-- Separatore -->
+  <line x1="770" y1="365" x2="1030" y2="365" stroke="#334155" stroke-width="1"/>
+
+  <!-- Feature pills -->
+  <rect x="775" y="383" width="110" height="32" rx="16" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <text x="830" y="404" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#94a3b8" text-anchor="middle">🔒 Privato</text>
+
+  <rect x="897" y="383" width="130" height="32" rx="16" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <text x="962" y="404" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#94a3b8" text-anchor="middle">⚡ GPU locale</text>
+
+  <rect x="775" y="425" width="150" height="32" rx="16" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <text x="850" y="446" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#94a3b8" text-anchor="middle">📄 PDF scansionati</text>
+
+  <rect x="937" y="425" width="116" height="32" rx="16" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <text x="995" y="446" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#94a3b8" text-anchor="middle">📊 Tabelle</text>
+
+  <rect x="775" y="467" width="130" height="32" rx="16" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <text x="840" y="488" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#94a3b8" text-anchor="middle">∑ Formule math</text>
+
+  <rect x="917" y="467" width="136" height="32" rx="16" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <text x="985" y="488" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#94a3b8" text-anchor="middle">🖼 Immagini estratte</text>
+
+  <!-- GitHub link in basso -->
+  <text x="900" y="570" font-family="'Courier New', monospace" font-size="15" fill="#475569" text-anchor="middle">github.com/nispa/nispa-ocr</text>
+
+  <!-- Barra accent in basso -->
+  <rect x="0" y="615" width="1200" height="12" fill="url(#accent)" opacity="0.6"/>
+</svg>

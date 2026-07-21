@@ -1,0 +1,3 @@
+@echo off
+echo Avvio in corso...
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0start.ps1"
